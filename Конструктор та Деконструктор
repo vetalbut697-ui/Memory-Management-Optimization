@@ -1,0 +1,27 @@
+local CustomCar = {}
+--Конструктор
+function CustomCar.new()
+    local self = {}
+    self.Model = workspace.CarModel
+    self.EngineSound = self.Model.Engine.Sound
+    self.MovementConnection = RunService.Heartbeat:Connect(function(dt) ... end)-- рух 
+    return self-- повертає таблицю туди звідки було викликано функцію
+end
+
+-- Наш деструктор для повного очищення пам'яті
+function CustomCar:Destroy()
+    -- 1. Відключаємо івент руху, щоб не качав процесор
+    if self.MovementConnection then
+        self.MovementConnection:Disconnect()
+    end
+    
+    -- 2. Зупиняємо і вимикаємо звуки
+    self.EngineSound:Stop()
+    
+    -- 3. Знищуємо саму модель у грі
+    self.Model:Destroy()
+    
+    -- 4. Очищаємо таблицю самого об'єкта
+    table.clear(self)
+    print("Машина повністю стерта з пам'яті!")
+end
